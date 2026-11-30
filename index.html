@@ -50,6 +50,7 @@
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </defs>
 </svg>
 
@@ -68,10 +69,15 @@
           <li><a href="#episodes" data-view="episodes">Episodes</a></li>
           <li><a href="#generations" data-view="generations">Generations</a></li>
           <li><a href="#categories" data-view="categories">Categories</a></li>
+          <li class="nav-listen-li"><button class="btn btn-primary" type="button" data-open="0">Listen</button></li>
         </ul>
         <div class="nav-actions">
           <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-contrast"/></svg></button>
           <button class="btn btn-primary" id="navListen" type="button">Listen</button>
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <svg class="ic s ic-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="ic s ic-x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
         </div>
       </nav>
     </header>
@@ -834,6 +840,27 @@
     sync();
   }
   window.addEventListener('hashchange', route);
+
+  /* ---------- Mobile menu ---------- */
+  var navEl = $('.nav'), menuBtn = $('#menuBtn');
+  function setMenu(open) {
+    navEl.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!navEl.classList.contains('open')); });
+  $('#navLinks').addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) { setMenu(false); }
+  });
+  document.addEventListener('click', function (e) {
+    if (navEl.classList.contains('open') && !e.target.closest('.nav')) { setMenu(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navEl.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+  window.matchMedia('(min-width: 721px)').addEventListener('change', function (e) {
+    if (e.matches) { setMenu(false); }
+  });
 
   /* ---------- Theme ---------- */
   function effective() { return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
