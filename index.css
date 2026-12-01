@@ -240,6 +240,12 @@ button { font: inherit; color: inherit; }
 .nav.open .menu-btn .ic-x { display: block; }
 .nav-listen-li { display: none; }
 
+@media (max-width: 600px) {
+  .brand-logo {
+    display: none;
+  }
+}
+
 /* Views */
 .view { padding-bottom: 0; }
 
