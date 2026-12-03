@@ -25,7 +25,7 @@ window.SITE = {
 
   /* Episodes, newest first */
   EP: [
-    { n: 3, cat: 'environment', gens: ['genz', 'boomers'], title: 'Rooted in Indigenous Wisdom: Restoring Our Land, Reconnecting with Nature, and Cultivating Equality', date: '29 November 2026', dur: 1380,
+    { n: 3, cat: 'environment', title: 'Rooted in Indigenous Wisdom: Restoring Our Land, Reconnecting with Nature, and Cultivating Equality', date: '29 November 2026', dur: 1380,
       audio: 'https://mcdn.podbean.com/mf/web/riei5vkk4mfhme59/_3_Episode_updated_8e21y.mp3',
       share: 'https://ms.podbean.com/media/share/pb-gcj6k-1bc11c4?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
@@ -46,7 +46,7 @@ window.SITE = {
       ],
       tags: ['#indigenous', '#land_restoration', '#agriculture', '#nature'],
     },
-    { n: 3, cat: 'land', gens: ['genz', 'boomers'], title: 'Rooted in Indigenous Wisdom: Restoring Our Land, Reconnecting with Nature, and Cultivating Equality', date: '29 November 2026', dur: 1380,
+    { n: 3, cat: 'land', title: 'Rooted in Indigenous Wisdom: Restoring Our Land, Reconnecting with Nature, and Cultivating Equality', date: '29 November 2026', dur: 1380,
       audio: 'https://mcdn.podbean.com/mf/web/riei5vkk4mfhme59/_3_Episode_updated_8e21y.mp3',
       share: 'https://ms.podbean.com/media/share/pb-gcj6k-1bc11c4?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
@@ -67,7 +67,7 @@ window.SITE = {
       ],
       tags: ['#indigenous', '#land_restoration', '#agriculture', '#nature'],
     },
-    { n: 2, cat: 'agriculture', gens: ['genz', 'millennials'], title: 'Beyond Fear: Cultivating Courage for a Sustainable Agricultural Future', date: '26 November 2026', dur: 2220,
+    { n: 2, cat: 'agriculture', title: 'Beyond Fear: Cultivating Courage for a Sustainable Agricultural Future', date: '26 November 2026', dur: 2220,
       audio: 'https://mcdn.podbean.com/mf/web/wtp5826uby4khgni/_2_Episode_updated_bmdiw.mp3',
       share: 'https://ms.podbean.com/media/share/pb-3vgqk-1bc10e0?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
@@ -92,7 +92,7 @@ window.SITE = {
       ],
       tags: ['#agriculture', '#climate', '#SDGs', '#fear_management'],
     },
-    { n: 1, cat: 'environment', gens: ['genz', 'boomers'], title: 'Analog Forestry for Regenerative Agriculture', date: '29 May 2026', dur: 2100,
+    { n: 1, cat: 'environment', title: 'Analog Forestry for Regenerative Agriculture', date: '29 May 2026', dur: 2100,
       audio: 'audio/episode-01.mp3',
       share: 'https://ms.podbean.com/media/share/pb-t9jab-1bc03d0?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {

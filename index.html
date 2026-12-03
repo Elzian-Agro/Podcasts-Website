@@ -326,6 +326,11 @@
   var CATS = SITE.CATS, CAT_ORDER = SITE.CAT_ORDER, GENS = SITE.GENS, EP = SITE.EP, PLATFORMS = SITE.PLATFORMS;
   var GEN = {};
   GENS.forEach(function (g) { GEN[g.id] = g; });
+  EP.forEach(function (e) {
+    var seen = [];
+    e.guests.forEach(function (g) { if (seen.indexOf(g.g) < 0) { seen.push(g.g); } });
+    e.gens = seen;
+  });
 
   var BARS = 48, SPEED = 30;
   var cur = 0, t = 0, playing = false, timer = null;
@@ -375,9 +380,9 @@
       '<div class="card-top"><div class="cover" aria-hidden="true"></div><div class="card-id"><span class="mono muted">EP ' + e.n + '</span><span class="tag"><i></i>' + CATS[e.cat].name + '</span></div></div>' +
       '<h3><button class="card-open" type="button" data-open="' + i + '">' + e.title + '</button></h3>' +
       '<div class="card-guests">' + e.guests.map(function (g) {
-        return '<span class="cg">' + faceHTML(g) + '<span>' + g.n + '</span></span>';
+        return '<span class="cg">' + faceHTML(g) +
+          '<span class="cg-text"><span>' + g.n + '</span>' + gpill(g.g) + '</span></span>';
       }).join('') + '</div>' +
-      '<div class="gens">' + e.gens.map(gpill).join('') + '</div>' +
       '<p class="blurb">' + e.summary + '</p>' +
       '<div class="card-foot"><span class="mono muted">' + e.date + ' · ' + Math.round(e.dur / 60) + ' min</span>' +
       '<button class="play-btn cat card-play" type="button" data-play="' + i + '" data-playing="false" aria-label="Play EP ' + e.n + ': ' + e.title + '">' + ICON + '</button></div></article>';
@@ -623,7 +628,6 @@
           '<p class="pop-desc">' +
               (e.description || '').replace(/\n/g, '<br>') +
           '</p>' +
-          '<div class="gens">' + e.gens.map(gpill).join('') + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pop-body">' +
@@ -687,7 +691,9 @@
             '<div class="pop-col">' +
                 '<div class="blk"><h3>In this episode</h3><ul class="guest-list">' +
                     e.guests.map(function (g) {
-                        return '<li class="guest-li" data-gen="' + g.g + '">' + faceHTML(g, 'lg') + '<div><b>' + g.n + (g.t ? ' · ' + g.t : '') + '</b><span class="muted">' + g.r + '</span></div></li>';
+                        return '<li class="guest-li" data-gen="' + g.g + '">' + faceHTML(g, 'lg') +
+                          '<div><b>' + g.n + (g.t ? ' · ' + g.t : '') + '</b>' +
+                          '<span class="muted">' + g.r + '</span>' + gpill(g.g) + '</div></li>';
                     }).join('') +
                 '</ul></div>' +
 
@@ -699,7 +705,7 @@
                     '<dt>Published</dt><dd>' + e.date + '</dd>' +
                     '<dt>Length</dt><dd>' + fmt(e.dur) + '</dd>' +
                     '<dt>Category</dt><dd>' + c.name + '</dd>' +
-                    '<dt>Generations</dt><dd>' + GEN[e.gens[0]].name + ' and ' + GEN[e.gens[1]].name + '</dd>' +
+                    '<dt>Generations</dt><dd>' + e.gens.map(function (id) { return GEN[id].name; }).join(', ') + '</dd>' +
                     '<dt>Format</dt><dd>Audio</dd>' +
                 '</dl></div>' +
 
