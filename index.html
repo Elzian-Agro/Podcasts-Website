@@ -101,7 +101,7 @@
                 <button class="btn btn-primary" id="heroPlay" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play latest episode</button>
                 <a class="btn btn-ghost" href="#episodes">Browse episodes</a>
               </div>
-              <div class="hero-meta mono rise" style="--d:940ms"><span>By Weekly, Tuesdays</span><span>12 episodes</span><span>5 generations</span><span>6 categories</span></div>
+              <div class="hero-meta mono rise" style="--d:940ms"><span>By Weekly, Tuesdays</span><span>3 episodes</span><span>5 generations</span><span>8 categories</span></div>
             </div>
 
             <!-- Hero image -->
@@ -420,10 +420,10 @@
     $$('.chip[data-fgen]').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-fgen') === F.gen)); });
     var list = [];
     EP.forEach(function (e, i) { if (matches(e)) { list.push(cardHTML(e, i)); } });
-    var label = 'Showing ' + list.length + ' of ' + EP.length + ' episodes';
-    if (F.cat !== 'All') { label += ' in ' + CATS[F.cat].name; }
-    if (F.gen !== 'All') { label += ' with ' + GEN[F.gen].short; }
-    $('#count').textContent = label;
+    // var label = 'Showing ' + list.length + ' of ' + EP.length + ' episodes';
+    // if (F.cat !== 'All') { label += ' in ' + CATS[F.cat].name; }
+    // if (F.gen !== 'All') { label += ' with ' + GEN[F.gen].short; }
+    // $('#count').textContent = label;
     $('#grid').innerHTML = list.length ? list.join('') : '<div class="empty glass"><p>No episodes match these filters.</p><button class="btn btn-ghost btn-sm" type="button" data-clear="1">Clear filters</button></div>';
     sync();
   }
@@ -504,6 +504,7 @@
     if (popIdx > -1) {
       var on = popIdx === cur;
       popLast = paintBars(popBars, popLast, on ? t / d : 0);
+      paintTranscript(on && (playing || t > 0) ? t : -1);
       var pc = $('#popCur'); if (pc) { pc.textContent = fmt(on ? t : 0); }
       var pw = $('#popWave'); if (pw) { pw.setAttribute('aria-valuenow', on ? Math.round(t / d * 100) : 0); }
     }
@@ -578,6 +579,54 @@
     e.preventDefault(); paint();
   });
 
+    /* ---------- Transcript (VTT) ---------- */
+  var TR = {}, trCues = [], trEls = [], trLast = -1;
+
+  function vttSec(v) {
+    return v.replace(',', '.').split(':').reduce(function (a, x) { return a * 60 + parseFloat(x); }, 0);
+  }
+  function parseVTT(txt) {
+    var cues = [];
+    txt.replace(/\r/g, '').replace(/^\uFEFF/, '').split(/\n\n+/).forEach(function (block) {
+      var lines = block.split('\n'), k = -1, i;
+      for (i = 0; i < lines.length; i++) { if (lines[i].indexOf('-->') > -1) { k = i; break; } }
+      if (k < 0) { return; }
+      var m = /((?:\d+:)?\d+:\d+[.,]\d+)\s*-->\s*((?:\d+:)?\d+:\d+[.,]\d+)/.exec(lines[k]);
+      if (!m) { return; }
+      var raw = lines.slice(k + 1).join(' ');
+      var sp = /<v\s+([^>]+)>/.exec(raw);
+      var text = raw.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (text) { cues.push({ s: vttSec(m[1]), e: vttSec(m[2]), sp: sp ? sp[1].trim() : '', text: text }); }
+    });
+    return cues;
+  }
+  function loadTranscript(i) {
+    var box = $('#popTranscript'); if (!box) { return; }
+    var url = EP[i].transcript;
+    trCues = []; trLast = -1; box.textContent = '';
+    if (!url) { return; }
+    if (TR[url]) { trCues = TR[url]; paint(); return; }
+    fetch(url).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+      .then(function (txt) {
+        TR[url] = parseVTT(txt);
+        if (popIdx === i) { trCues = TR[url]; trLast = -1; paint(); }
+      })
+      .catch(function () { /* no transcript, stay hidden */ });
+  }
+
+  /* Shows only the sentence being spoken right now */
+  function paintTranscript(sec) {
+    var box = $('#popTranscript');
+    if (!box || !trCues.length) { return; }
+    var k = -1, i;
+    if (sec >= 0) {
+      for (i = 0; i < trCues.length; i++) { if (trCues[i].s <= sec) { k = i; } else { break; } }
+    }
+    if (k === trLast) { return; }
+    trLast = k;
+    box.textContent = k > -1 ? trCues[k].text : '';
+  }
+
   /* ---------- Episode popup ---------- */
   var FRAC = [0, 0.12, 0.42, 0.72, 0.9];
   /* Chapters: use e.chapters = [{ t: '4:12', title: '...' }] from episodes.js when present.
@@ -637,22 +686,15 @@
             '<div class="times mono"><span id="popCur">0:00</span><span>' + fmt(e.dur) + '</span></div>' +
             '<p class="note">' + (e.audio ? 'Playing the episode audio.' : 'Demo player. No audio attached, runs at 30x speed.') + '</p></div>' +
 
-        '<div class="actions">' +
-            '<button class="btn btn-cat" id="popPlay2" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play episode</button>' +
-            '<button class="btn btn-ghost" id="popShare" type="button" aria-expanded="false" aria-controls="sharePanel">' + icon('i-share') + 'Share</button>' +
-        '</div>' +
-
-        '<div class="share-panel glass" id="sharePanel" hidden>' +
-            '<label class="mono muted" for="shareUrl">Link to this site</label>' +
-            '<div class="form-row"><input class="input" id="shareUrl" type="text" readonly value="' + url + '"><button class="btn btn-primary btn-sm" id="copyBtn" type="button">' + icon('i-copy') + 'Copy link</button></div>' +
-            '<div class="share-links">' + social.map(function (s) {
-                return '<a class="btn btn-ghost btn-sm" href="' + s.u + '" target="_blank" rel="noopener">' + s.n + EXT + '</a>';
-            }).join('') + '</div>' +
-            '<p class="form-msg" id="copyMsg" role="status"></p>' +
-        '</div>' +
+        // '<div class="actions">' +
+        //     '<button class="btn btn-cat" id="popPlay2" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play episode</button>' +
+        // '</div>' +
+        
+        '<div class="subtitle " id="popTranscript" aria-live="polite"></div>' +
 
         // Episode-specific listening platforms
-        '<div class="blk"><h3>Listen</h3><div class="actions">' +
+        '<div class="blk"><h3>Listen On & Share</h3>' +
+          '<div class="actions">' +
 
             Object.entries(e.platforms || {}).map(function (p) {
 
@@ -673,7 +715,18 @@
 
             }).join('') +
 
-        '</div></div>' +
+            '<button class="btn btn-ghost" id="popShare" type="button" aria-expanded="false" aria-controls="sharePanel">' + icon('i-share') + 'Share</button>' +
+         '</div>' +
+
+         '<div class="share-panel glass" id="sharePanel" hidden>' +
+              '<label class="mono muted" for="shareUrl">Share on social media</label>' +
+              '<div class="form-row"><input class="input" id="shareUrl" type="text" readonly value="' + url + '"><button class="btn btn-primary btn-sm" id="copyBtn" type="button">' + icon('i-copy') + 'Copy link</button></div>' +
+              '<div class="share-links">' + social.map(function (s) {
+                  return '<a class="btn btn-ghost btn-sm" href="' + s.u + '" target="_blank" rel="noopener">' + s.n + EXT + '</a>';
+              }).join('') + '</div>' +
+              '<p class="form-msg" id="copyMsg" role="status"></p>' +
+          '</div>' +
+        '</div>' +
 
         '<div class="pop-grid">' +
             '<div class="pop-col">' +
@@ -738,11 +791,13 @@
     root.classList.add('lock');
     try { pageEl.inert = true; $('#miniWrap').inert = true; } catch (err) { /* inert is optional */ }
     paint(); sync();
+    loadTranscript(i);
     $('#popClose').focus();
   }
   function hideEp() {
     if (popIdx < 0) { return; }
     popIdx = -1;
+    trCues = []; trLast = -1;
     modal.hidden = true;
     root.classList.remove('lock');
     try { pageEl.inert = false; $('#miniWrap').inert = false; } catch (err) { /* inert is optional */ }

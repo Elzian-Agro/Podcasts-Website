@@ -27,6 +27,7 @@ window.SITE = {
   EP: [
     { n: 3, cat: 'environment', title: 'Rooted in Indigenous Wisdom: Restoring Our Land, Reconnecting with Nature, and Cultivating Equality', date: '29 November 2026', dur: 1380,
       audio: 'https://mcdn.podbean.com/mf/web/riei5vkk4mfhme59/_3_Episode_updated_8e21y.mp3',
+      transcript: 'transcripts/episode-03.vtt',
       share: 'https://ms.podbean.com/media/share/pb-gcj6k-1bc11c4?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/rooted-in-indigenous-wisdom-restoring-our-land-reconnecting-with-nature-and-cultivating-equality/',
@@ -48,6 +49,7 @@ window.SITE = {
     },
     { n: 3, cat: 'land', title: 'Rooted in Indigenous Wisdom: Restoring Our Land, Reconnecting with Nature, and Cultivating Equality', date: '29 November 2026', dur: 1380,
       audio: 'https://mcdn.podbean.com/mf/web/riei5vkk4mfhme59/_3_Episode_updated_8e21y.mp3',
+      transcript: 'transcripts/episode-03.vtt',
       share: 'https://ms.podbean.com/media/share/pb-gcj6k-1bc11c4?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/rooted-in-indigenous-wisdom-restoring-our-land-reconnecting-with-nature-and-cultivating-equality/',
@@ -69,6 +71,7 @@ window.SITE = {
     },
     { n: 2, cat: 'agriculture', title: 'Beyond Fear: Cultivating Courage for a Sustainable Agricultural Future', date: '26 November 2026', dur: 2220,
       audio: 'https://mcdn.podbean.com/mf/web/wtp5826uby4khgni/_2_Episode_updated_bmdiw.mp3',
+      transcript: 'transcripts/episode-02.vtt',
       share: 'https://ms.podbean.com/media/share/pb-3vgqk-1bc10e0?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/beyond-fear-cultivating-courage-for-a-sustainable-agricultural-future/',
@@ -94,6 +97,7 @@ window.SITE = {
     },
     { n: 1, cat: 'environment', title: 'Analog Forestry for Regenerative Agriculture', date: '29 May 2026', dur: 2100,
       audio: 'audio/episode-01.mp3',
+      transcript: 'transcripts/episode-01.vtt',
       share: 'https://ms.podbean.com/media/share/pb-t9jab-1bc03d0?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/analog-forestry-for-regenerative-agriculture/',
