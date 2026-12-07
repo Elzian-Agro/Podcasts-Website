@@ -672,3 +672,13 @@ footer { margin-top: clamp(56px, 8vw, 96px); padding-block: 28px 120px; border-t
   .pop-player .wave { gap: 0; }
   .pop-player .wave i { border-right: 1px solid transparent; background-clip: padding-box; }
 }
+
+.subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.subtitle { color: var(--fg); }
