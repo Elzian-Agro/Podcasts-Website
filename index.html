@@ -101,7 +101,7 @@
                 <button class="btn btn-primary" id="heroPlay" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play latest episode</button>
                 <a class="btn btn-ghost" href="#episodes">Browse episodes</a>
               </div>
-              <div class="hero-meta mono rise" style="--d:940ms"><span>By Weekly, Tuesdays</span><span>12 episodes</span><span>5 generations</span><span>6 categories</span></div>
+              <div class="hero-meta mono rise" style="--d:940ms"><span>By Weekly, Tuesdays</span><span>3 episodes</span><span>5 generations</span><span>8 categories</span></div>
             </div>
 
             <!-- Hero image -->
@@ -420,10 +420,10 @@
     $$('.chip[data-fgen]').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-fgen') === F.gen)); });
     var list = [];
     EP.forEach(function (e, i) { if (matches(e)) { list.push(cardHTML(e, i)); } });
-    var label = 'Showing ' + list.length + ' of ' + EP.length + ' episodes';
-    if (F.cat !== 'All') { label += ' in ' + CATS[F.cat].name; }
-    if (F.gen !== 'All') { label += ' with ' + GEN[F.gen].short; }
-    $('#count').textContent = label;
+    // var label = 'Showing ' + list.length + ' of ' + EP.length + ' episodes';
+    // if (F.cat !== 'All') { label += ' in ' + CATS[F.cat].name; }
+    // if (F.gen !== 'All') { label += ' with ' + GEN[F.gen].short; }
+    // $('#count').textContent = label;
     $('#grid').innerHTML = list.length ? list.join('') : '<div class="empty glass"><p>No episodes match these filters.</p><button class="btn btn-ghost btn-sm" type="button" data-clear="1">Clear filters</button></div>';
     sync();
   }
@@ -719,7 +719,7 @@
          '</div>' +
 
          '<div class="share-panel glass" id="sharePanel" hidden>' +
-              '<label class="mono muted" for="shareUrl">Link to this site</label>' +
+              '<label class="mono muted" for="shareUrl">Share on social media</label>' +
               '<div class="form-row"><input class="input" id="shareUrl" type="text" readonly value="' + url + '"><button class="btn btn-primary btn-sm" id="copyBtn" type="button">' + icon('i-copy') + 'Copy link</button></div>' +
               '<div class="share-links">' + social.map(function (s) {
                   return '<a class="btn btn-ghost btn-sm" href="' + s.u + '" target="_blank" rel="noopener">' + s.n + EXT + '</a>';

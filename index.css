@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; }
 /* Nav */
 .nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 20; margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 8px 8px 16px; border-radius: 999px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.12rem; letter-spacing: -.01em; text-decoration: none; min-width: 0; }
-.logo { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+.logo { width: 32px; height: 32px; border-radius: 50%; color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .logo svg { width: 20px; height: 20px; }
 .nav-links { display: flex; gap: 2px; }
 .nav-links a { display: block; padding: 8px 14px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .95rem; transition: background .2s ease; white-space: nowrap; }
