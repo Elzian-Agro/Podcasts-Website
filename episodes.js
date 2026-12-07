@@ -71,7 +71,7 @@ window.SITE = {
     },
     { n: 2, cat: 'agriculture', title: 'Beyond Fear: Cultivating Courage for a Sustainable Agricultural Future', date: '26 November 2026', dur: 2220,
       audio: 'https://mcdn.podbean.com/mf/web/wtp5826uby4khgni/_2_Episode_updated_bmdiw.mp3',
-      transcript: 'transcripts/episode-2.vtt',
+      transcript: 'transcripts/episode-02.vtt',
       share: 'https://ms.podbean.com/media/share/pb-3vgqk-1bc10e0?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/beyond-fear-cultivating-courage-for-a-sustainable-agricultural-future/',
