@@ -149,6 +149,16 @@
   --fill: linear-gradient(135deg, #a77bf0, #e6dafc);
   --cover: radial-gradient(circle at 26% 22%, rgba(255, 255, 255, .7), transparent 46%), repeating-radial-gradient(circle at 74% 80%, transparent 0 5px, rgba(255, 255, 255, .28) 5px 6px), linear-gradient(145deg, #a77bf0, #43238a);
 }
+[data-cat="peacebuilding"] {
+  --a: #e8639b;
+  --fill: linear-gradient(135deg, #f27fb0, #fde3ee);
+  --cover: radial-gradient(circle at 26% 22%, rgba(255, 255, 255, .9), transparent 46%), repeating-radial-gradient(circle at 74% 80%, transparent 0 5px, rgba(255, 255, 255, .32) 5px 6px), linear-gradient(145deg, #f27fb0, #a3285f);
+}
+[data-cat="interfaith"] {
+  --a: #f08a2c;
+  --fill: linear-gradient(135deg, #f59a45, #fde6cc);
+  --cover: radial-gradient(circle at 26% 22%, rgba(255, 255, 255, .85), transparent 46%), repeating-radial-gradient(circle at 74% 80%, transparent 0 5px, rgba(255, 255, 255, .3) 5px 6px), linear-gradient(145deg, #f59a45, #9a4808);
+}
 [data-gen="boomers"] { --g: var(--g-boomers); }
 [data-gen="genx"] { --g: var(--g-genx); }
 [data-gen="millennials"] { --g: var(--g-millennials); }
@@ -432,7 +442,7 @@ h2.title { font-family: var(--display); font-weight: 700; font-size: clamp(1.9re
 .gcard-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
 
 /* Categories */
-.cat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; }
+.cat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
 .cat-tile { all: unset; box-sizing: border-box; cursor: pointer; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; border-radius: 20px; border: 1px solid var(--glass-border); background: linear-gradient(155deg, color-mix(in srgb, var(--a) 22%, transparent), var(--glass) 70%); transition: transform .25s ease, border-color .25s ease; }
 .cat-tile:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--a) 70%, transparent); }
 .cat-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

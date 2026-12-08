@@ -1,15 +1,80 @@
 window.SITE = {
 
   CATS: {
-    environment: { name: 'Environment', icon: 'i-leaf', tag: 'Living systems', desc: 'Everyday habits and local ecosystems: waste, wildlife, gardens and the choices households make. Guests compare how their generation learned to look after the places around them.', tags: ['Waste and reuse', 'Wildlife', 'School and community gardens'] },
-    land: { name: 'Land', icon: 'i-mountain', tag: 'Ground and ownership', desc: 'Who uses land, who owns it and what it can recover from. Soil, city lots, forests and the long memory of a place.', tags: ['Soil health', 'Urban land', 'Rewilding'] },
-    climate: { name: 'Climate', icon: 'i-thermo', tag: 'Weather and warming', desc: 'How the weather is changing and how it feels to live through it. Records, forecasts, worry and practical hope across age groups.', tags: ['Weather records', 'Climate worry', 'Adaptation'] },
-    ocean: { name: 'Ocean', icon: 'i-wave', tag: 'Coasts and seas', desc: 'Reefs, fisheries and coastlines as remembered by people who worked them and measured by people who study them now.', tags: ['Reefs', 'Fisheries', 'Coastal communities'] },
-    agriculture: { name: 'Agriculture', icon: 'i-wheat', tag: 'Fields, water and food', desc: 'Farming across generations: handing over the farm, adopting new tools and deciding what is worth keeping. Land, water and food in one place.', tags: ['Farm succession', 'Precision tools', 'Food systems'] },
-    energy: { name: 'Energy', icon: 'i-bolt', tag: 'Power and fuel', desc: 'Where power comes from and where it is heading. Stoves, grids, batteries and rooftops, explained by people who each grew up with a different electricity bill.', tags: ['Solar power', 'Batteries', 'Power grids'] }
+    environment: {
+      name: 'Environment',
+      icon: 'i-leaf',
+      tag: 'Living systems',
+      desc: 'Everyday habits and local ecosystems: waste, wildlife, gardens and the choices households make. Guests compare how their generation learned to look after the places around them.',
+      summary: 'Caring for nature and local ecosystems.',
+      tags: ['Waste and reuse', 'Wildlife', 'School and community gardens']
+    },
+
+    land: {
+      name: 'Land',
+      icon: 'i-mountain',
+      tag: 'Ground and ownership',
+      desc: 'Who uses land, who owns it and what it can recover from. Soil, city lots, forests and the long memory of a place.',
+      summary: 'Protecting land, soil and natural landscapes.',
+      tags: ['Soil health', 'Urban land', 'Rewilding']
+    },
+
+    climate: {
+      name: 'Climate',
+      icon: 'i-thermo',
+      tag: 'Weather and warming',
+      desc: 'How the weather is changing and how it feels to live through it. Records, forecasts, worry and practical hope across age groups.',
+      summary: 'Understanding climate change and adapting to its impacts.',
+      tags: ['Weather records', 'Climate worry', 'Adaptation']
+    },
+
+    ocean: {
+      name: 'Ocean',
+      icon: 'i-wave',
+      tag: 'Coasts and seas',
+      desc: 'Reefs, fisheries and coastlines as remembered by people who worked them and measured by people who study them now.',
+      summary: 'Protecting oceans and the communities that depend on them.',
+      tags: ['Reefs', 'Fisheries', 'Coastal communities']
+    },
+
+    agriculture: {
+      name: 'Agriculture',
+      icon: 'i-wheat',
+      tag: 'Fields, water and food',
+      desc: 'Farming across generations: handing over the farm, adopting new tools and deciding what is worth keeping. Land, water and food in one place.',
+      summary: 'Connecting traditional farming with sustainable innovation.',
+      tags: ['Farm succession', 'Precision tools', 'Food systems']
+    },
+
+    energy: {
+      name: 'Energy',
+      icon: 'i-bolt',
+      tag: 'Power and fuel',
+      desc: 'Where power comes from and where it is heading. Stoves, grids, batteries and rooftops, explained by people who each grew up with a different electricity bill.',
+      summary: 'Exploring renewable energy and the future of power.',
+      tags: ['Solar power', 'Batteries', 'Power grids']
+    },
+
+    peacebuilding: {
+      name: 'Peacebuilding',
+      icon: 'i-peace',
+      tag: 'Healing and reconciliation',
+      desc: 'How communities resolve conflict, rebuild trust and heal after division. Guests share what peace looked like in their generation and what it takes to keep it.',
+      summary: 'Building trust, resolving conflict and creating lasting peace.',
+      tags: ['Reconciliation', 'Conflict resolution', 'Youth for peace']
+    },
+
+    interfaith: {
+      name: 'Interfaith Dialogues',
+      icon: 'i-faith',
+      tag: 'Belief and belonging',
+      desc: 'Conversations across religions and traditions about shared values, respect and living side by side, and what each generation has learned from its neighbours.',
+      summary: 'Connecting faiths through shared values and mutual understanding.',
+      tags: ['Shared values', 'Religious harmony', 'Community cooperation']
+    }
   },
 
-  CAT_ORDER: ['environment', 'land', 'climate', 'ocean', 'agriculture', 'energy'],
+  CAT_ORDER: ['environment', 'land', 'climate', 'ocean', 'agriculture', 'energy', 'peacebuilding', 'interfaith'],
 
   GENS: [
     { id: 'boomers', name: 'Boomers', short: 'Boomers', aka: 'Boomers', from: 1946, to: 1964, born: '1946 to 1964', ages: '62 to 80', desc: 'Born during the post-World War II baby boom. Experienced major social changes, economic expansion, and the rise of television culture.', shaped: ['Post-war economic expansion', 'The rise of television', 'Mass social movements'] },
