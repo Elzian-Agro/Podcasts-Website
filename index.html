@@ -51,6 +51,8 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-peace" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+    <symbol id="i-faith" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
   </defs>
 </svg>
 
@@ -113,8 +115,8 @@
 
         <div class="ticker glass" aria-label="Topics we cover">
           <div class="track">
-            <div class="group mono"><span>Environmental Conservation</span><span>Land Restoration</span><span>Climate Action and Adaptation</span><span>Ocean Conservation</span><span>Regenerative Agriculture</span><span>Renewable Energy Transition</span></div>
-            <div class="group mono" aria-hidden="true"><span>Environmental Conservation</span><span>Land Restoration</span><span>Climate Action and Adaptation</span><span>Ocean Conservation</span><span>Regenerative Agriculture</span><span>Renewable Energy Transition</span></div>
+            <div class="group mono"><span>Environmental Conservation</span><span>Land Restoration</span><span>Climate Action and Adaptation</span><span>Ocean Conservation</span><span>Regenerative Agriculture</span><span>Renewable Energy Transition</span><span>Peacebuilding</span><span>Interfaith Dialogue</span></div>
+            <div class="group mono" aria-hidden="true"><span>Environmental Conservation</span><span>Land Restoration</span><span>Climate Action and Adaptation</span><span>Ocean Conservation</span><span>Regenerative Agriculture</span><span>Renewable Energy Transition</span><span>Peacebuilding</span><span>Interfaith Dialogue</span></div>
           </div>
         </div>
 
@@ -205,6 +207,34 @@
                 </div>
                 <div><h3>Sachini Nimansha</h3><p class="mono muted">Forestry & Agricultural Researcher · Millennial</p><p>Builds low-cost sensors and keeps asking whether the data would change a single decision.</p></div>
               </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="partners-h">
+          <div class="section-head">
+            <span class="mono">Partners</span>
+            <h2 class="title" id="partners-h">Supporters &amp; Affiliates</h2>
+          </div>
+
+          <div class="logo-marquee" aria-label="Our partners">
+            <div class="logo-track">
+
+              <ul class="logo-group">
+                <li><a href="https://oneworldmedia.org.uk/" target="_blank" rel="noopener noreferrer" aria-label="Partner One (opens in a new tab)"><img src="img/partners/oneworldmedia.png" alt="Partner One"></a></li>
+                <li><a href="https://g20land.org/" target="_blank" rel="noopener noreferrer" aria-label="Partner Two (opens in a new tab)"><img src="img/partners/g20land.png" alt="Partner Two"></a></li>
+                <li><a href="https://www.unccd.int/" target="_blank" rel="noopener noreferrer" aria-label="Partner Three (opens in a new tab)"><img src="img/partners/unccd.png" alt="Partner Three"></a></li>
+                <li><a href="https://agro.elzian.com/" target="_blank" rel="noopener noreferrer" aria-label="Partner Four (opens in a new tab)"><img src="img/partners/elzian-agro.png" alt="Partner Four"></a></li>
+              </ul>
+
+              <!-- Exact copy for the seamless loop (hidden from screen readers and keyboard) -->
+              <ul class="logo-group" aria-hidden="true">
+                <li><a href="https://oneworldmedia.org.uk/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="img/partners/oneworldmedia.png" alt=""></a></li>
+                <li><a href="https://g20land.org/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="img/partners/g20land.png" alt=""></a></li>
+                <li><a href="https://www.unccd.int/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="img/partners/unccd.png" alt=""></a></li>
+                <li><a href="https://agro.elzian.com/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="img/partners/elzian-agro.png" alt=""></a></li>
+              </ul>
+
             </div>
           </div>
         </section>
@@ -396,7 +426,7 @@
   }).join('');
   $('#homeCats').innerHTML = CAT_ORDER.map(function (k) {
     var n = epCount(function (e) { return e.cat === k; });
-    return '<button class="cat-tile" type="button" data-cat="' + k + '" data-go="episodes" data-fcat="' + k + '"><span class="cat-icon">' + icon(CATS[k].icon) + '</span><b>' + CATS[k].name + '</b><span class="muted">' + plural(n, 'episode') + '</span></button>';
+    return '<button class="cat-tile" type="button" data-cat="' + k + '" data-go="episodes" data-fcat="' + k + '"><span class="cat-icon">' + icon(CATS[k].icon) + '</span><b>' + CATS[k].name + '</b>' + CATS[k].summary + '<span class="muted">' + plural(n, 'episode') + '</span></button>';
   }).join('');
 
   /* ---------- episodes ---------- */
