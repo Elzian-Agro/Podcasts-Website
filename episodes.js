@@ -161,7 +161,7 @@ window.SITE = {
       tags: ['#agriculture', '#climate', '#SDGs', '#fear_management'],
     },
     { n: 1, cat: 'environment', title: 'Analog Forestry for Regenerative Agriculture', date: '29 May 2026', dur: 2100,
-      audio: 'audio/episode-01.mp3',
+      audio: 'https://mcdn.podbean.com/mf/web/f9jv4vc64cwbpzqh/Intergenerational_Podcasts_1_Episode8f90x.mp3',
       transcript: 'transcripts/episode-01.vtt',
       share: 'https://ms.podbean.com/media/share/pb-t9jab-1bc03d0?utm_campaign=admin_episode&utm_source=episode_share_pb&utm_medium=dlink',
       platforms: {
