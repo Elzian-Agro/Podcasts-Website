@@ -53,6 +53,7 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-peace" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
     <symbol id="i-faith" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
   </defs>
 </svg>
 
@@ -341,6 +342,13 @@
     <div class="sheet" id="sheet"></div>
   </div>
 </div>
+
+<button id="backToTop" class="back-to-top"
+        type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" aria-hidden="true">
+    <use href="#i-arrow-up"></use>
+  </svg>
+</button>
 
 <!-- All episode, category, generation and platform data lives in episodes.js -->
 <script src="episodes.js"></script>
@@ -901,17 +909,6 @@
   });
   $('#toTop').addEventListener('click', function () { window.scrollTo(0, 0); });
 
-  function scrollToSubscribe() {
-    document.getElementById('subscribe').scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }
-
-  document.getElementById('navListenMobile').addEventListener('click', scrollToSubscribe);
-
-  document.getElementById('navListenDesktop').addEventListener('click', scrollToSubscribe);
-
   /* ---------- Views and routing ---------- */
   /* Hash formats:  #home  #episodes  #generations  #categories  #episodes/episode-slug */
   var VIEWS = ['home', 'episodes', 'generations', 'categories'];
@@ -940,6 +937,32 @@
     sync();
   }
   window.addEventListener('hashchange', route);
+
+   /* ---------- Navigate to subscribe section ---------- */
+  function scrollToSubscribe() {
+    document.getElementById('subscribe').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+  document.getElementById('navListenMobile').addEventListener('click', scrollToSubscribe);
+
+  document.getElementById('navListenDesktop').addEventListener('click', scrollToSubscribe);
+
+  /* ---------- Back to Top ---------- */
+  var backToTop = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', function () {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+
+  backToTop.addEventListener('click', function () {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
 
   /* ---------- Mobile menu ---------- */
   var navEl = $('.nav'), menuBtn = $('#menuBtn');
