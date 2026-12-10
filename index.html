@@ -71,11 +71,11 @@
           <li><a href="#episodes" data-view="episodes">Episodes</a></li>
           <li><a href="#generations" data-view="generations">Generations</a></li>
           <li><a href="#categories" data-view="categories">Categories</a></li>
-          <li class="nav-listen-li"><button class="btn btn-primary" type="button" data-open="0">Listen</button></li>
+          <li class="nav-listen-li"><button class="btn btn-primary" type="button" id="navListenMobile">Subscribe</button></li>
         </ul>
         <div class="nav-actions">
           <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-contrast"/></svg></button>
-          <button class="btn btn-primary" id="navListen" type="button">Listen</button>
+          <button class="btn btn-primary" id="navListenDesktop" type="button">Subscribe</button>
           <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
             <svg class="ic s ic-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
             <svg class="ic s ic-x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
@@ -238,7 +238,7 @@
           </div>
         </section>
 
-        <section class="section" aria-labelledby="sub-h">
+        <section class="section" aria-labelledby="sub-h" id="subscribe">
           <div class="subscribe glass">
             <div class="section-head">
               <span class="mono">Subscribe</span>
@@ -582,7 +582,6 @@
   $('#mPlay').addEventListener('click', toggle);
   $('#heroPlay').addEventListener('click', function () { if (cur !== 0) { setEp(0); } if (!playing) { play(); } });
   $('#mTitle').addEventListener('click', function (e) { openEp(cur, e.currentTarget); });
-  $('#navListen').addEventListener('click', function (e) { openEp(0, e.currentTarget); });
 
   var dragEl = null;
   function seek(el, clientX) {
@@ -901,6 +900,17 @@
     }
   });
   $('#toTop').addEventListener('click', function () { window.scrollTo(0, 0); });
+
+  function scrollToSubscribe() {
+    document.getElementById('subscribe').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+  document.getElementById('navListenMobile').addEventListener('click', scrollToSubscribe);
+
+  document.getElementById('navListenDesktop').addEventListener('click', scrollToSubscribe);
 
   /* ---------- Views and routing ---------- */
   /* Hash formats:  #home  #episodes  #generations  #categories  #episodes/episode-slug */
