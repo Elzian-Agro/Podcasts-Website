@@ -938,17 +938,50 @@
   }
   window.addEventListener('hashchange', route);
 
-   /* ---------- Navigate to subscribe section ---------- */
-  function scrollToSubscribe() {
+   
+/* ---------- Navigate to subscribe section ---------- */
+function scrollToSubscribe() {
+
+  // If the current page is not Home, navigate to Home first
+  if (location.hash !== '#home') {
+
+    location.hash = 'home';
+
+    // Wait until Home view becomes visible
+    setTimeout(function () {
+      document.getElementById('subscribe').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 150);
+
+  } else {
+
+    // Already on Home, scroll directly to Subscribe
     document.getElementById('subscribe').scrollIntoView({
       behavior: 'smooth',
       block: 'start'
     });
+
   }
 
-  document.getElementById('navListenMobile').addEventListener('click', scrollToSubscribe);
+}
 
-  document.getElementById('navListenDesktop').addEventListener('click', scrollToSubscribe);
+// Desktop Subscribe button
+document.getElementById('navListenDesktop')
+  .addEventListener('click', scrollToSubscribe);
+
+// Mobile Subscribe button
+document.getElementById('navListenMobile')
+  .addEventListener('click', function () {
+
+    scrollToSubscribe();
+
+    // Close mobile navigation menu
+    setMenu(false);
+
+  });
+
 
   /* ---------- Back to Top ---------- */
   var backToTop = document.getElementById('backToTop');
