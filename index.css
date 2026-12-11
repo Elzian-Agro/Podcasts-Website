@@ -366,7 +366,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 1.0
 h2.title { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.1rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
 .head-row .section-head { margin-bottom: 0; }
-.filters { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+.filters { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .filter-row > .mono { min-width: 92px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -747,4 +747,60 @@ footer { margin-top: clamp(56px, 8vw, 96px); padding-block: 28px 120px; border-t
   .logo-track { width: auto; }
   .logo-group { flex-wrap: wrap; min-width: 0; padding: 0 20px; row-gap: 20px; }
   .logo-group[aria-hidden="true"] { display: none; }
+}
+
+/* Fixed Back to Top Button */
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #c98a52;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #a96d3d;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 20px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.back-to-top .icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

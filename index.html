@@ -53,6 +53,7 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-peace" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
     <symbol id="i-faith" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
   </defs>
 </svg>
 
@@ -71,11 +72,11 @@
           <li><a href="#episodes" data-view="episodes">Episodes</a></li>
           <li><a href="#generations" data-view="generations">Generations</a></li>
           <li><a href="#categories" data-view="categories">Categories</a></li>
-          <li class="nav-listen-li"><button class="btn btn-primary" type="button" data-open="0">Listen</button></li>
+          <li class="nav-listen-li"><button class="btn btn-primary" type="button" id="navListenMobile">Subscribe</button></li>
         </ul>
         <div class="nav-actions">
           <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-contrast"/></svg></button>
-          <button class="btn btn-primary" id="navListen" type="button">Listen</button>
+          <button class="btn btn-primary" id="navListenDesktop" type="button">Subscribe</button>
           <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
             <svg class="ic s ic-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
             <svg class="ic s ic-x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
@@ -103,7 +104,7 @@
                 <button class="btn btn-primary" id="heroPlay" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play latest episode</button>
                 <a class="btn btn-ghost" href="#episodes">Browse episodes</a>
               </div>
-              <div class="hero-meta mono rise" style="--d:940ms"><span>By Weekly, Tuesdays</span><span>3 episodes</span><span>5 generations</span><span>8 categories</span></div>
+              <div class="hero-meta mono rise" style="--d:940ms"> <span>4 episodes</span><span>5 generations</span><span>8 categories</span></div>
             </div>
 
             <!-- Hero image -->
@@ -238,11 +239,11 @@
           </div>
         </section>
 
-        <section class="section" aria-labelledby="sub-h">
+        <section class="section" aria-labelledby="sub-h" id="subscribe">
           <div class="subscribe glass">
             <div class="section-head">
               <span class="mono">Subscribe</span>
-              <h2 class="title" id="sub-h">Get every episode on Tuesday</h2>
+              <h2 class="title" id="sub-h">New episodes every 2nd & 4th Saturday</h2>
               <p class="muted">Follow on your player of choice, or join the list for one short email after each episode.</p>
               <div class="platforms">
                 <a class="btn btn-ghost" href="https://interpodcasts.podbean.com/" target="_blank" rel="noopener">Podbean</a>
@@ -341,6 +342,13 @@
     <div class="sheet" id="sheet"></div>
   </div>
 </div>
+
+<button id="backToTop" class="back-to-top"
+        type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" aria-hidden="true">
+    <use href="#i-arrow-up"></use>
+  </svg>
+</button>
 
 <!-- All episode, category, generation and platform data lives in episodes.js -->
 <script src="episodes.js"></script>
@@ -582,7 +590,6 @@
   $('#mPlay').addEventListener('click', toggle);
   $('#heroPlay').addEventListener('click', function () { if (cur !== 0) { setEp(0); } if (!playing) { play(); } });
   $('#mTitle').addEventListener('click', function (e) { openEp(cur, e.currentTarget); });
-  $('#navListen').addEventListener('click', function (e) { openEp(0, e.currentTarget); });
 
   var dragEl = null;
   function seek(el, clientX) {
@@ -930,6 +937,65 @@
     sync();
   }
   window.addEventListener('hashchange', route);
+
+   
+/* ---------- Navigate to subscribe section ---------- */
+function scrollToSubscribe() {
+
+  // If the current page is not Home, navigate to Home first
+  if (location.hash !== '#home') {
+
+    location.hash = 'home';
+
+    // Wait until Home view becomes visible
+    setTimeout(function () {
+      document.getElementById('subscribe').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 150);
+
+  } else {
+
+    // Already on Home, scroll directly to Subscribe
+    document.getElementById('subscribe').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+  }
+
+}
+
+// Desktop Subscribe button
+document.getElementById('navListenDesktop')
+  .addEventListener('click', scrollToSubscribe);
+
+// Mobile Subscribe button
+document.getElementById('navListenMobile')
+  .addEventListener('click', function () {
+
+    scrollToSubscribe();
+
+    // Close mobile navigation menu
+    setMenu(false);
+
+  });
+
+
+  /* ---------- Back to Top ---------- */
+  var backToTop = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', function () {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+
+  backToTop.addEventListener('click', function () {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
 
   /* ---------- Mobile menu ---------- */
   var navEl = $('.nav'), menuBtn = $('#menuBtn');
