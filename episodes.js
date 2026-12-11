@@ -97,11 +97,11 @@ window.SITE = {
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/beyond-generational-gaps-building-a-shared-future-for-nature/',
       },
-      img: 'img/Anukriti, Alan x Lilan.jpeg',
+      img: 'img/Anukriti, Alan x Lilan.png',
       guests: [
         { n: 'Lilan Dayananda', g: 'genz', r: 'CEO of Elzian Agro', t: 'Host', p: 'img/Lilan.png' }, 
         { n: 'Dr. Alan Channer', g: 'boomers', r: 'Documentary film producer, writer and researcher', t: 'Guest Speaker', p: 'img/Alan.png' },
-        { n: 'Anukriti Sharma', g: 'millennials', r: 'Environmental scientist and geographer.', t: 'Guest Speaker', p: 'img/Anukriti.png' }, 
+        { n: 'Anukriti Sharma', g: 'genz', r: 'Environmental scientist and geographer.', t: 'Guest Speaker', p: 'img/Anukriti.png' }, 
       ],
       description: 'How can different generations work together to address environmental challenges? In this episode, we bring together diverse perspectives on environmental conservation, exploring generational differences, shared values, and opportunities for collaboration. Through an intergenerational dialogue, our guests discuss how experience, scientific knowledge, fresh ideas, and community engagement can complement one another to create meaningful environmental action and a more sustainable future.',
       summary: "This episode explores how generations can combine their knowledge, ideas, and experiences to address environmental challenges and build a sustainable future.",
@@ -127,11 +127,11 @@ window.SITE = {
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/beyond-generational-gaps-building-a-shared-future-for-nature/',
       },
-      img: 'img/Anukriti, Alan x Lilan.jpeg',
+      img: 'img/Anukriti, Alan x Lilan.png',
       guests: [
         { n: 'Lilan Dayananda', g: 'genz', r: 'CEO of Elzian Agro', t: 'Host', p: 'img/Lilan.png' }, 
         { n: 'Dr. Alan Channer', g: 'boomers', r: 'Documentary film producer, writer and researcher', t: 'Guest Speaker', p: 'img/Alan.png' },
-        { n: 'Anukriti Sharma', g: 'millennials', r: 'Environmental scientist and geographer.', t: 'Guest Speaker', p: 'img/Anukriti.png' }, 
+        { n: 'Anukriti Sharma', g: 'genz', r: 'Environmental scientist and geographer.', t: 'Guest Speaker', p: 'img/Anukriti.png' }, 
       ],
       description: 'How can different generations work together to address environmental challenges? In this episode, we bring together diverse perspectives on environmental conservation, exploring generational differences, shared values, and opportunities for collaboration. Through an intergenerational dialogue, our guests discuss how experience, scientific knowledge, fresh ideas, and community engagement can complement one another to create meaningful environmental action and a more sustainable future.',
       summary: "This episode explores how generations can combine their knowledge, ideas, and experiences to address environmental challenges and build a sustainable future.",
@@ -157,11 +157,11 @@ window.SITE = {
       platforms: {
         podbean: 'https://interpodcasts.podbean.com/e/beyond-generational-gaps-building-a-shared-future-for-nature/',
       },
-      img: 'img/Anukriti, Alan x Lilan.jpeg',
+      img: 'img/Anukriti, Alan x Lilan.png',
       guests: [
         { n: 'Lilan Dayananda', g: 'genz', r: 'CEO of Elzian Agro', t: 'Host', p: 'img/Lilan.png' }, 
         { n: 'Dr. Alan Channer', g: 'boomers', r: 'Documentary film producer, writer and researcher', t: 'Guest Speaker', p: 'img/Alan.png' },
-        { n: 'Anukriti Sharma', g: 'millennials', r: 'Environmental scientist and geographer.', t: 'Guest Speaker', p: 'img/Anukriti.png' }, 
+        { n: 'Anukriti Sharma', g: 'genz', r: 'Environmental scientist and geographer.', t: 'Guest Speaker', p: 'img/Anukriti.png' }, 
       ],
       description: 'How can different generations work together to address environmental challenges? In this episode, we bring together diverse perspectives on environmental conservation, exploring generational differences, shared values, and opportunities for collaboration. Through an intergenerational dialogue, our guests discuss how experience, scientific knowledge, fresh ideas, and community engagement can complement one another to create meaningful environmental action and a more sustainable future.',
       summary: "This episode explores how generations can combine their knowledge, ideas, and experiences to address environmental challenges and build a sustainable future.",
