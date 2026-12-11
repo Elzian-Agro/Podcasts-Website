@@ -685,9 +685,10 @@ footer { margin-top: clamp(56px, 8vw, 96px); padding-block: 28px 120px; border-t
 
 .subtitle {
   text-align: center;
-  font-size: 1.1rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.4;
   display: flex;
+  font-family: 'Caveat', cursive;
   align-items: center;
   justify-content: center;
 }
