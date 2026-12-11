@@ -388,14 +388,27 @@
   /* ---------- Episode URL slugs (#episodes/episode-title) ---------- */
   /* The URL comes from the episode number: EP 1 -> episode-01, EP 3 -> episode-03 */
   function slug(e) {
-    return 'episode-' + ('0' + e.n).slice(-2);
+    var name = e.title.split(':')[0]          // text before the colon
+      .replace(/[^\p{L}\p{N}\s-]/gu, '')      // remove punctuation
+      .trim()
+      .replace(/\s+/g, '_');                  // spaces become _
+    return e.cat + '-episode-' + ('0' + e.n).slice(-2) + '-' + name;
   }
   function findEp(s) {
     try { s = decodeURIComponent(s).toLowerCase(); } catch (err) { return -1; }
-    var m = /^episode-0*(\d+)$/.exec(s);   /* episode-1 and episode-01 both work */
+    for (var i = 0; i < EP.length; i++) {
+      if (slug(EP[i]).toLowerCase() === s) { return i; }
+    }
+    // fallback for old links like episode-04, or if you later edit a title
+    var m = /^(?:([a-z]+)-)?episode-0*(\d+)(?:-|$)/.exec(s);
     if (!m) { return -1; }
-    for (var i = 0; i < EP.length; i++) { if (+EP[i].n === +m[1]) { return i; } }
-    return -1;
+    var first = -1;
+    for (var k = 0; k < EP.length; k++) {
+      if (+EP[k].n !== +m[2]) { continue; }
+      if (EP[k].cat === m[1]) { return k; }
+      if (first < 0) { first = k; }
+    }
+    return first;
   }
 
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
@@ -814,7 +827,7 @@
      This keeps clicks, pasted links, refresh and Back/Forward all on one path. */
   function openEp(i, opener) {
     if (popIdx < 0) { popOpener = opener || document.activeElement; }
-    var target = 'episodes/' + slug(EP[i]);
+    var target = '/' + slug(EP[i]);
     if (location.hash === '#' + target) { showEp(i); }
     else { location.hash = target; }
   }
@@ -915,9 +928,11 @@
   var curView = null;
   function go(v) { if (location.hash === '#' + v) { route(); } else { location.hash = v; } }
   function route() {
-    var parts = location.hash.replace('#', '').split('/');
-    var h = VIEWS.indexOf(parts[0]) < 0 ? 'home' : parts[0];
-    var idx = (h === 'episodes' && parts[1]) ? findEp(parts[1]) : -1;
+    var parts = location.hash.replace(/^#\/?/, '').split('/');
+    var epPart = parts[0] === 'episodes' ? parts[1]
+              : (/episode-\d+/.test(parts[0]) ? parts[0] : null);
+    var h = epPart ? 'episodes' : (VIEWS.indexOf(parts[0]) < 0 ? 'home' : parts[0]);
+    var idx = epPart ? findEp(epPart) : -1;
     var changed = h !== curView;
     curView = h;
 
