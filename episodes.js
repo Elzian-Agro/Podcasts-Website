@@ -100,7 +100,7 @@ window.SITE = {
       img: 'img/Jill, Rajagopal x Lilan.jpeg',
       guests: [
         { n: 'Lilan Dayananda', g: 'genz', r: 'Visionary & Pragmatic Founder | Multidisciplinary Practitioner', t: 'Host', p: 'img/Lilan.png' }, 
-        { n: 'Dr. Jill Carr-Harris', g: 'boomers', r: 'Managing Director of Jai Jagat International', t: 'Guest Speaker', p: 'img/Jill.png' },
+        { n: 'Dr. Jill Carr-Harris', g: 'boomers', r: 'Managing Director of Jai Jagat International', t: 'Guest Speaker', p: 'img/Carr-Harris.png' },
         { n: 'Rajagopal P. V.', g: 'boomers', r: 'Founder president of Ekta Parishad', t: 'Guest Speaker', p: 'img/Rajagopal.png' }, 
       ],
       description: 'In this episode, we bring together <a href="https://www.homeforhumanity.earth/services/prof-dr.-jill-carr-harris" target="_blank" rel="noopener">Dr. Jill Carr-Harris</a> and Gandhian activist <a href="https://www.helvetas.org/en/switzerland/who-we-are/contact/Rajagopal-P.V_person_10753" target="_blank" rel="noopener">Rajagopal P. V.</a> to explore the connections between land restoration, equitable land ownership, women\'s empowerment and grassroots social activism. Drawing on decades of experience in nonviolent movements and community mobilization, our guests share insights into advancing land and livelihood rights, strengthening women\'s leadership and challenging social inequalities. Together, we explore how Gandhian principles of nonviolence can inspire younger generations to carry forward the struggle for a more just, inclusive and sustainable future.',
@@ -132,7 +132,7 @@ window.SITE = {
       img: 'img/Jill, Rajagopal x Lilan.jpeg',
       guests: [
         { n: 'Lilan Dayananda', g: 'genz', r: 'Visionary & Pragmatic Founder | Multidisciplinary Practitioner', t: 'Host', p: 'img/Lilan.png' }, 
-        { n: 'Dr. Jill Carr-Harris', g: 'boomers', r: 'Managing Director of Jai Jagat International', t: 'Guest Speaker', p: 'img/Jill.png' },
+        { n: 'Dr. Jill Carr-Harris', g: 'boomers', r: 'Managing Director of Jai Jagat International', t: 'Guest Speaker', p: 'img/Carr-Harris.png' },
         { n: 'Rajagopal P. V.', g: 'boomers', r: 'Founder president of Ekta Parishad', t: 'Guest Speaker', p: 'img/Rajagopal.png' }, 
       ],
       description: 'In this episode, we bring together <a href="https://www.homeforhumanity.earth/services/prof-dr.-jill-carr-harris" target="_blank" rel="noopener">Dr. Jill Carr-Harris</a> and Gandhian activist <a href="https://www.helvetas.org/en/switzerland/who-we-are/contact/Rajagopal-P.V_person_10753" target="_blank" rel="noopener">Rajagopal P. V.</a> to explore the connections between land restoration, equitable land ownership, women\'s empowerment and grassroots social activism. Drawing on decades of experience in nonviolent movements and community mobilization, our guests share insights into advancing land and livelihood rights, strengthening women\'s leadership and challenging social inequalities. Together, we explore how Gandhian principles of nonviolence can inspire younger generations to carry forward the struggle for a more just, inclusive and sustainable future.',
@@ -164,7 +164,7 @@ window.SITE = {
       img: 'img/Jill, Rajagopal x Lilan.jpeg',
       guests: [
         { n: 'Lilan Dayananda', g: 'genz', r: 'Visionary & Pragmatic Founder | Multidisciplinary Practitioner', t: 'Host', p: 'img/Lilan.png' }, 
-        { n: 'Dr. Jill Carr-Harris', g: 'boomers', r: 'Managing Director of Jai Jagat International', t: 'Guest Speaker', p: 'img/Jill.png' },
+        { n: 'Dr. Jill Carr-Harris', g: 'boomers', r: 'Managing Director of Jai Jagat International', t: 'Guest Speaker', p: 'img/Carr-Harris.png' },
         { n: 'Rajagopal P. V.', g: 'boomers', r: 'Founder president of Ekta Parishad', t: 'Guest Speaker', p: 'img/Rajagopal.png' }, 
       ],
       description: 'In this episode, we bring together <a href="https://www.homeforhumanity.earth/services/prof-dr.-jill-carr-harris" target="_blank" rel="noopener">Dr. Jill Carr-Harris</a> and Gandhian activist <a href="https://www.helvetas.org/en/switzerland/who-we-are/contact/Rajagopal-P.V_person_10753" target="_blank" rel="noopener">Rajagopal P. V.</a> to explore the connections between land restoration, equitable land ownership, women\'s empowerment and grassroots social activism. Drawing on decades of experience in nonviolent movements and community mobilization, our guests share insights into advancing land and livelihood rights, strengthening women\'s leadership and challenging social inequalities. Together, we explore how Gandhian principles of nonviolence can inspire younger generations to carry forward the struggle for a more just, inclusive and sustainable future.',
