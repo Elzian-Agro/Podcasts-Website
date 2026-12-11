@@ -806,9 +806,11 @@ footer { margin-top: clamp(56px, 8vw, 96px); padding-block: 28px 120px; border-t
 }
 
 /* Player speed */
-.speed { display: flex; align-items: center; gap: 10px; }
+.speed { display: flex; align-items: center; gap: 0px; }
 .speed .mono { color: var(--muted); }
-.speed-btn { width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.speed-btn { width: 30px; height: 30px; font-size: 0.8rem; line-height: 1; cursor: pointer; border-radius: 0px;}
+.speed-btn-minus { border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+.speed-btn-plus { border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
 .speed-btn:disabled { opacity: .35; cursor: not-allowed; }
-.speed-val { all: unset; box-sizing: border-box; min-width: 56px; text-align: center; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--glass-border); font-family: var(--mono); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.speed-val { all: unset; box-sizing: border-box; min-width: 56px; text-align: center; cursor: pointer; padding: 4px 8px; border-radius: 0px; background: var(--glass-2); border: 1px solid var(--glass-border); font-family: var(--mono); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .speed-val:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

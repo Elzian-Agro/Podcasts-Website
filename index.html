@@ -747,12 +747,16 @@
         '<div class="pop-player glass" id="popPlayer"><div class="row">' +
             '<button class="play-btn cat" id="popPlay" type="button" data-playing="false" aria-label="Play or pause this episode">' + ICON + '</button>' +
             '<div class="wave" id="popWave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>' +
-            '<div class="times mono"><span id="popCur">0:00</span><span>' + fmt(e.dur) + '</span></div>' +
-            '<div class="speed" role="group" aria-label="Playback speed"><span class="mono">Speed</span>' +
-              '<button class="icon-btn speed-btn" type="button" data-speed="-1" aria-label="Slower"' + (rate <= RATES[0] ? ' disabled' : '') + '>−</button>' +
-              '<button class="speed-val mono" id="speedVal" type="button" data-speed="0" aria-label="Reset speed to 1×">' + rate + '×</button>' +
-              '<button class="icon-btn speed-btn" type="button" data-speed="1" aria-label="Faster"' + (rate >= RATES[RATES.length - 1] ? ' disabled' : '') + '>+</button>' +
+            '<div class="times mono">' +
+              '<span id="popCur">0:00</span>' +
+              '<div class="speed" role="group" aria-label="Playback speed">' +
+                '<button class="icon-btn speed-btn speed-btn-minus" type="button" data-speed="-1" aria-label="Slower"' + (rate <= RATES[0] ? ' disabled' : '') + '>−</button>' +
+                '<button class="speed-val mono" id="speedVal" type="button" data-speed="0" aria-label="Reset speed to 1×">' + rate + '×</button>' +
+                '<button class="icon-btn speed-btn speed-btn-plus" type="button" data-speed="1" aria-label="Faster"' + (rate >= RATES[RATES.length - 1] ? ' disabled' : '') + '>+</button>' +
+              '</div>' +
+              '<span>' + fmt(e.dur) + '</span>' +
             '</div>' +
+            
             '</div>' +
 
         // '<div class="actions">' +
